@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>出气筒 - 暴揍讨厌的人</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- 开始界面 -->
+        <div id="start-screen" class="screen active">
+            <div class="start-content">
+                <h1 class="game-title">🥊 出气筒</h1>
+                <p class="subtitle">上传讨厌的人的照片，狠狠地揍他/她！</p>
+                <div class="upload-area" id="upload-area">
+                    <div class="upload-icon">📸</div>
+                    <p>点击上传或拖拽照片到此处</p>
+                    <p class="upload-hint">支持 JPG、PNG、GIF、WebP</p>
+                    <input type="file" id="photo-input" accept="image/*" hidden>
+                </div>
+                <div class="preview-container" id="preview-container" style="display:none;">
+                    <canvas id="preview-canvas"></canvas>
+                    <p class="preview-label">敌人预览</p>
+                </div>
+                <div class="enemy-name-area">
+                    <label>给敌人取个名字（可选）：</label>
+                    <input type="text" id="enemy-name" placeholder="输入名字..." maxlength="10">
+                </div>
+                <button id="start-btn" class="btn-primary" disabled>开始暴揍！</button>
+                <p class="tip">💡 提示：先上传照片才能开始哦</p>
+            </div>
+        </div>
+
+        <!-- 游戏界面 -->
+        <div id="game-screen" class="screen">
+            <!-- 顶部HUD -->
+            <div id="hud">
+                <div class="hud-left">
+                    <div class="health-bar-container">
+                        <div class="health-label">主角</div>
+                        <div class="health-bar">
+                            <div class="health-fill player-health" id="player-health-bar"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hud-center">
+                    <div class="combo-display" id="combo-display">
+                        <span class="combo-count" id="combo-count">0</span>
+                        <span class="combo-text">COMBO</span>
+                    </div>
+                    <div class="score-display">
+                        <span class="score-label">分数</span>
+                        <span class="score-value" id="score-value">0</span>
+                    </div>
+                </div>
+                <div class="hud-right">
+                    <div class="health-bar-container enemy-side">
+                        <div class="health-label enemy-label" id="enemy-name-label">敌人</div>
+                        <div class="health-bar">
+                            <div class="health-fill enemy-health" id="enemy-health-bar"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 游戏画布 -->
+            <canvas id="game-canvas"></canvas>
+
+            <!-- 武器选择栏 -->
+            <div id="weapon-bar">
+                <button class="weapon-btn active" data-weapon="fist" title="拳头 - 基础攻击 (按1)">
+                    <span class="weapon-icon">👊</span>
+                    <span class="weapon-name">拳头</span>
+                </button>
+                <button class="weapon-btn" data-weapon="nunchaku" title="双节棍 - 中等伤害 (按2)">
+                    <span class="weapon-icon">🥋</span>
+                    <span class="weapon-name">双节棍</span>
+                </button>
+                <button class="weapon-btn" data-weapon="bat" title="棒球棍 - 较高伤害 (按3)">
+                    <span class="weapon-icon">🏏</span>
+                    <span class="weapon-name">棒球棍</span>
+                </button>
+                <button class="weapon-btn" data-weapon="gun" title="手枪 - 高伤害，有冷却 (按4)">
+                    <span class="weapon-icon">🔫</span>
+                    <span class="weapon-name">手枪</span>
+                </button>
+            </div>
+
+            <!-- 移动端控制 -->
+            <div id="mobile-controls">
+                <div class="mobile-dpad">
+                    <button class="dpad-btn" data-dir="left">◀</button>
+                    <div class="dpad-center">
+                        <button class="dpad-btn" data-dir="up">▲</button>
+                        <button class="dpad-btn" data-dir="down">▼</button>
+                    </div>
+                    <button class="dpad-btn" data-dir="right">▶</button>
+                </div>
+                <button id="mobile-attack-btn" class="attack-btn">👊<br>攻击</button>
+            </div>
+
+            <!-- 暂停按钮 -->
+            <button id="pause-btn" class="icon-btn">⏸</button>
+        </div>
+
+        <!-- 暂停菜单 -->
+        <div id="pause-menu" class="overlay" style="display:none;">
+            <div class="overlay-content">
+                <h2>游戏暂停</h2>
+                <button id="resume-btn" class="btn-primary">继续游戏</button>
+                <button id="restart-btn" class="btn-secondary">重新开始</button>
+                <button id="quit-btn" class="btn-secondary">返回首页</button>
+            </div>
+        </div>
+
+        <!-- 胜利界面 -->
+        <div id="win-screen" class="overlay" style="display:none;">
+            <div class="overlay-content win-content">
+                <h2>🎉 大获全胜！</h2>
+                <p class="win-score">最终得分：<span id="final-score">0</span></p>
+                <p class="win-combo">最大连击：<span id="final-combo">0</span></p>
+                <div class="win-message" id="win-message"></div>
+                <button id="play-again-btn" class="btn-primary">再来一局</button>
+                <button id="back-home-btn" class="btn-secondary">返回首页</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
